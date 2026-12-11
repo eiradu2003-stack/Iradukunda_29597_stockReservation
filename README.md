@@ -81,3 +81,12 @@ Oracle. (n.d.). *DBMS_SCHEDULER*. In *Oracle Database PL/SQL packages and types 
 [Research paper 2 in APA format, added after reading]
 
 [Industry report or statistic, e.g. from NISR Rwanda or World Bank, added after reading]
+## Phase I – Business Process Modeling
+
+**Selected process:** Stock reservation for online orders. When a customer places an order, the system checks available stock and reserves the units for that order. If the customer pays before the reservation expires, the order is confirmed and dispatched. If not, the scheduler releases the units back to stock.
+
+**Modeling tool:** Lucid (Lucidchart)
+
+**Published diagram:** [Lucidchart diagram](https://lucid.app/lucidchart/c9d4f90d-0bce-43b4-a1b7-4f563aae7504/edit)
+
+**Supporting explanation:** [docs/business_process/business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf)
