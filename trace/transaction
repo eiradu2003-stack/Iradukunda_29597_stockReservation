@@ -1,0 +1,109 @@
+# TKPROF — SQL Trace and Performance Analysis
+
+## Purpose
+
+TKPROF is an Oracle utility that formats an Oracle SQL trace file into a readable report. The report can help analyze SQL statements executed during a measured session, including execution counts, parse/execute/fetch activity, CPU and elapsed time, and logical/physical reads when available.
+
+**Important:** This document is an instruction and report template, not a genuine TKPROF result. A real TKPROF output must be generated from a trace captured from your own Oracle environment. Do not submit fabricated performance numbers.
+
+## 1. What TKPROF contributes to this project
+
+For the warehouse stock reservation and overselling-prevention project, TKPROF can help inspect the SQL workload used by selected operations, for example:
+- Checking available product stock.
+- Creating or updating a reservation.
+- Searching for expired reservations.
+- Monitoring products against reorder levels.
+- Reading or inserting stock alerts.
+
+Use a controlled test with representative data. Record which operation was measured and the conditions under which it ran.
+
+## 2. Capture a SQL trace
+
+Run tracing only in an appropriate test session and follow your instructor's Oracle environment requirements. In SQL*Plus or a SQL Developer worksheet connected to the intended schema, tracing can be enabled for the current session:
+
+```sql
+ALTER SESSION SET SQL_TRACE = TRUE;
+```
+
+Run the specific operation you want to measure, using test data and recording the exact operation.
+
+Then disable tracing:
+
+```sql
+ALTER SESSION SET SQL_TRACE = FALSE;
+```
+
+The raw trace file is written by the Oracle database server. Its location and access depend on the Oracle version, server configuration and privileges. Do not assume that it is in your Windows Downloads folder.
+
+## 3. Find the trace file
+
+A DBA or appropriately privileged user can inspect the diagnostic trace location. For supported Oracle versions, the diagnostic destination can be checked with:
+
+```sql
+SELECT name, value
+FROM v$diag_info
+WHERE name IN ('Diag Trace', 'Default Trace File');
+```
+
+Access to `V$DIAG_INFO` may require privileges. If you do not have access, ask the database administrator or instructor to identify the trace file location. Some older Oracle XE environments use different diagnostic paths and may not expose the same views.
+
+## 4. Format the trace using TKPROF
+
+Run TKPROF on the machine where the trace file is accessible. General syntax:
+
+```text
+tkprof input_trace.trc output_report.prf
+```
+
+A common optional sorting example is:
+
+```text
+tkprof input_trace.trc output_report.prf sort=exeela,fchela
+```
+
+The exact command options available depend on the installed Oracle version. Check the local TKPROF help/documentation before using version-specific options.
+
+If the command is not recognized, TKPROF may not be installed or its Oracle `bin` directory may not be on the system PATH. Do not confuse TKPROF with SQL*Plus; they are separate utilities.
+
+Do not commit sensitive data, credentials, personal customer information or production trace data. If raw trace files are not permitted, submit the formatted report and explain where the original trace was retained, subject to instructor guidance.
+
+## 6. Analysis template
+
+Complete this section after generating your actual report.
+
+| Item | Your measured result |
+|---|---|
+| Oracle database/PDB | `emmanuel_pdb` (verify the connected PDB) |
+| Schema/user | TODO |
+| Operation tested | TODO |
+| Test date and time | TODO |
+| Test data size/conditions | TODO |
+| Trace file name | TODO |
+| TKPROF report name | TODO |
+| Total elapsed time | TODO: copy from actual report |
+| CPU time | TODO: copy from actual report |
+| Logical reads | TODO: copy from actual report |
+| Physical reads | TODO: copy from actual report |
+| Main SQL statement examined | TODO |
+
+### Interpretation
+
+1. Identify the SQL statement with the greatest relevant cost in the measured workload.
+2. Explain its parse, execute and fetch counts.
+3. Interpret CPU/elapsed time and buffer/physical reads using the report's actual values.
+4. State whether the measurement suggests an improvement is needed.
+5. If you change SQL or indexes, run the same test again under comparable conditions and compare the actual reports.
+
+Do not claim that a query is faster or optimized based only on a single unrepeatable measurement.
+
+## 7. How to discuss TKPROF during the defence
+
+You can explain:
+
+“TKPROF formats Oracle SQL trace data into a readable performance report. I used it to inspect the SQL workload for [name the operation actually tested]. The report shows [state actual measured observation]. Based on that evidence, [state the conclusion or improvement].”
+
+Only use this explanation after you have generated and reviewed your own trace and report.
+
+## 8. References
+
+Use the Oracle Database documentation matching the version installed in your environment. Record the exact Oracle version and documentation URL consulted in your final references.
